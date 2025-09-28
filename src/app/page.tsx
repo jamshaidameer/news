@@ -1,103 +1,138 @@
-import Image from "next/image";
+'use client'
+import React, { useState } from 'react'
 
-export default function Home() {
+const Page: React.FC = () => {
+  const [section, setSection] = useState<'home' | 'about' | 'projects' | 'contact'>('home')
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [sent, setSent] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    setSent(true)
+    setName('')
+    setEmail('')
+    setMessage('')
+  }
+
+  const renderSection = () => {
+    switch (section) {
+      case 'home':
+        return (
+          <section className="text-center mt-16">
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">🚀 Social Media Clone</h1>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              A modern, responsive demo built with <span className="font-semibold">Next.js 15</span>, 
+              <span className="font-semibold"> TypeScript</span> and 
+              <span className="font-semibold"> Tailwind CSS</span>.  
+              Navigate through Home, About, Projects, and Contact all in one page.
+            </p>
+          </section>
+        )
+      case 'about':
+        return (
+          <section className="max-w-3xl mx-auto text-center mt-16">
+            <h2 className="text-3xl font-semibold text-gray-900 mb-3">About</h2>
+            <p className="text-gray-600 text-lg">
+              This is a professional social media clone template showcasing reusable components, 
+              responsive layout, and modern design practices with Tailwind and Next.js.
+            </p>
+          </section>
+        )
+      case 'projects':
+        return (
+          <section className="mt-16">
+            <h2 className="text-3xl font-semibold text-center text-gray-900 mb-8">Our Projects</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 px-4">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <div key={i} className="p-6 rounded-2xl shadow-lg border bg-white hover:shadow-xl transition">
+                  <h3 className="text-lg font-semibold text-gray-800">Project {i + 1}</h3>
+                  <p className="text-gray-600 text-sm mt-2">
+                    Short description about project {i + 1}.
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      case 'contact':
+        return (
+          <section className="max-w-lg mx-auto mt-16 p-6 bg-white rounded-2xl shadow-lg border">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4 text-center">Contact Us</h2>
+            {sent && <div className="text-green-600 mb-4">✅ Message sent successfully!</div>}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium">Name</label>
+                <input
+                  value={name}
+                  onChange={e => setName(e.target.value)}
+                  className="mt-1 w-full rounded-lg border-gray-300 shadow-sm p-2 focus:ring focus:ring-blue-400"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium">Email</label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  className="mt-1 w-full rounded-lg border-gray-300 shadow-sm p-2 focus:ring focus:ring-blue-400"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium">Message</label>
+                <textarea
+                  value={message}
+                  onChange={e => setMessage(e.target.value)}
+                  className="mt-1 w-full rounded-lg border-gray-300 shadow-sm p-2 focus:ring focus:ring-blue-400"
+                  rows={4}
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+              >
+                Send Message
+              </button>
+            </form>
+          </section>
+        )
+    }
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b sticky top-0 z-30 shadow-sm">
+        <div className="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+          <div className="font-bold text-xl text-blue-600">SocialClone</div>
+          <nav className="flex gap-6 text-gray-700 font-medium">
+            <button onClick={() => setSection('home')} className="hover:text-blue-600">Home</button>
+            <button onClick={() => setSection('about')} className="hover:text-blue-600">About</button>
+            <button onClick={() => setSection('contact')} className="hover:text-blue-600">Contact</button>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Main Section */}
+      <main className="flex-grow px-4">{renderSection()}</main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t py-6 mt-10 shadow-inner">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-gray-600 px-6">
+          <div>© {new Date().getFullYear()} SocialClone. All rights reserved.</div>
+          <div className="flex gap-6 mt-3 md:mt-0">
+            <a href="#" className="hover:text-blue-600">Privacy Policy</a>
+            <a href="#" className="hover:text-blue-600">Terms of Service</a>
+            <a href="#" className="hover:text-blue-600">Contact</a>
+          </div>
+        </div>
       </footer>
     </div>
-  );
+  )
 }
+
+export default Page
